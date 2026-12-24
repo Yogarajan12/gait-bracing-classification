@@ -6,11 +6,11 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E.svg)](https://scikit-learn.org/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Yogarajan12/gait-bracing-classification/blob/main/multivariate_gait_analysis.ipynb)
 
-*Classifying joint-angle gait dynamics into three bracing conditions (unbraced, knee-braced, ankle-braced) with a progression of models from classical machine learning through temporal and graph deep learning, with interpretability and honest subject-level generalization testing at every step.*
+*Classifying joint-angle gait dynamics into three bracing conditions (unbraced, knee-braced, ankle-braced) with a progression of models from classical machine learning through temporal and graph deep learning, with interpretability analyses and subject-level generalization tests for the Random Forest and HMM.*
 
 ## At a glance
 
-Six lower-limb joint angles per gait cycle are used to classify which brace, if any, a subject is wearing. Hand-engineered features with a Random Forest already solve the task at 1.000 leave-one-subject-out accuracy, so the temporal (HMM, LSTM) and graph (ST-GCN) models serve mainly to interpret the underlying biomechanics rather than to beat that baseline. Every model is validated at the subject level, and a higher-capacity ST-GCN is reported honestly as an overfitting failure on this small dataset rather than omitted.
+Six lower-limb joint angles per gait cycle are used to classify which brace, if any, a subject is wearing. Hand-engineered features with a Random Forest already solve the task at 1.000 leave-one-subject-out accuracy, so the temporal (HMM, LSTM) and graph (ST-GCN) models serve mainly to interpret the underlying biomechanics rather than to beat that baseline. The Random Forest and HMM have leave-one-subject-out results; neural models use stratified hold-outs, and subject-disjoint generalization is not established. A higher-capacity ST-GCN is reported honestly as an overfitting failure on this small dataset rather than omitted.
 
 ## Table of contents
 
@@ -68,7 +68,7 @@ Three plots in `figures/` summarize the analysis for a reader skimming the repos
 | | |
 |---|---|
 | ![Random Forest decision regions in 2D UMAP space with held-out test cycles](figures/umap_rf_regions.png) | ![Mean gradient saliency per condition across the gait cycle](figures/lstm_saliency_by_condition.png) |
-| **RF decision regions in UMAP space.** The shaded areas are the Random Forest's decision regions projected to 2D; the held-out test cycles are overlaid to inspect the learned boundaries and check for leakage. | **LSTM saliency by condition.** Mean +/- STD gradient saliency across the cycle. The unbraced class shows a clear mid-stance hump (~50%), while the braced classes stay near zero, so the model keys on normal gait's mid-stance signature and treats its absence as braced. |
+| **RF decision regions in UMAP space.** The shaded areas are the Random Forest's decision regions projected to 2D; the held-out test cycles are overlaid to inspect learned boundaries; this visualization is not a leakage test. | **LSTM saliency by condition.** Mean +/- STD gradient saliency across the cycle. The unbraced class shows a clear mid-stance hump (~50%), while the braced classes stay near zero, so the model keys on normal gait's mid-stance signature and treats its absence as braced. |
 
 ![HMM emission means per hidden state for each condition](figures/hmm_emission_means.png)
 
@@ -101,7 +101,7 @@ The notebook is the canonical narrative that runs the full analysis and produces
 
 ## Reproducibility
 
-Developed in Google Colab on Python 3.11. A single global seed of 42 is set for Python, NumPy, and TensorFlow at the top of the notebook, and every scikit-learn split and estimator is passed the same seed, so the reported numbers are reproducible on a rerun. The notebook loads its data by mounting Google Drive; to run locally, remove the `google.colab` cell and point the data path at your file (see `data/README.md`). A GPU runtime speeds up the LSTM and ST-GCN training but is not required.
+Developed in Google Colab on Python 3.11. A single global seed of 42 is set for Python, NumPy, and TensorFlow at the top of the notebook, and every scikit-learn split and estimator is passed the same seed, to support repeatability; exact outcomes may vary across software and hardware. The notebook loads its data by mounting Google Drive; to run locally, remove the `google.colab` cell and point the data path at your file (see `data/README.md`). A GPU runtime speeds up the LSTM and ST-GCN training but is not required.
 
 ## Installation
 
